@@ -25,28 +25,28 @@ const Skills = () => {
       icon: <Smartphone className="w-10 h-10" />,
       title: "Mobile Development",
       description: "Cross-platform and native mobile applications",
-      skills: ["React Native", "Swift", "Expo"],
+      skills: ["React Native", "Swift", "SwiftUI","Expo"],
       color: "tech-nest"
     },
     {
       icon: <Boxes className="w-10 h-10" />,
       title: "Enterprise Frameworks",
       description: "Enterprise-grade applications and microservices",
-      skills: ["NestJS", "Spring Boot", "Java", "Microservices", "Docker"],
+      skills: ["NestJS", "Spring Boot", "Java", "Microservices"],
       color: "tech-spring"
     },
     {
       icon: <Database className="w-10 h-10" />,
       title: "Databases & Storage",
       description: "Robust and optimized data persistence",
-      skills: ["PostgreSQL", "MongoDB", "MySQL", "Redis"],
+      skills: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Redis"],
       color: "tech-security"
     },
     {
       icon: <Cloud className="w-10 h-10" />,
       title: "Cloud & DevOps",
       description: "Hosting, containerization, and automation",
-      skills: ["AWS", "Google Cloud", "CI/CD", "Linux", "Docker"],
+      skills: ["AWS", "Google Cloud", "CI/CD", "Linux", "Docker","Kubernetes", "Terraform", "Grafana"],
       color: "tech-security"
     },
     {
