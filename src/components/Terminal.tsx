@@ -101,6 +101,15 @@ const Terminal: React.FC<TerminalProps> = ({ isOpen, onClose }) => {
     }
   }, [isOpen, isMinimized]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [isOpen, onClose]);
+
   const commands: Record<string, (args?: string[]) => void> = {
     help: () => {
       setHistory(prev => [
@@ -148,7 +157,7 @@ const Terminal: React.FC<TerminalProps> = ({ isOpen, onClose }) => {
         "1. PublicPulse - Government transparency platform",
         "2. E-commerce API - Scalable backend for online stores",
         "3. SnapLink - Modern URL shortener",
-        "4.C-connect - Campus announcement platform",
+        "4. C-connect - Campus announcement platform",
         "5. Lumina - Agrotech logistics platform",
         "6. SupaMenu - Food ordering iOS app"
       ]);
