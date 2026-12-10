@@ -1,29 +1,45 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export const useScrollAnimation = () => {
-    const elementRef = useRef<HTMLDivElement>(null);
+/**
+ * Observes an element and triggers `.is-visible` once it enters the viewport.
+ */
+export const useScrollAnimation = <T extends HTMLElement = HTMLDivElement>(
+  threshold = 0.12
+) => {
+  const elementRef = useRef<T>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("animate-fade-in");
-                    observer.unobserve(entry.target);
-                }
-            },
-            { threshold: 0.1 }
-        );
+  useEffect(() => {
+    const node = elementRef.current;
+    if (!node) return;
 
-        if (elementRef.current) {
-            observer.observe(elementRef.current);
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      node.classList.add("is-visible");
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          node.classList.add("is-visible");
+          observer.unobserve(node);
         }
+      },
+      { threshold, rootMargin: "0px 0px -40px 0px" }
+    );
 
-        return () => {
-            if (elementRef.current) {
-                observer.unobserve(elementRef.current);
-            }
-        };
-    }, []);
+    observer.observe(node);
 
-    return elementRef;
+    return () => {
+      observer.unobserve(node);
+    };
+  }, [threshold]);
+
+  return { ref: elementRef, isVisible };
 };
