@@ -268,7 +268,8 @@ const PricingPage: React.FC = () => {
   }, [platformType, backendComplexity, databaseType, timelineSpeed]);
 
   return (
-    <div className="min-h-screen px-6 py-24 bg-background text-foreground relative overflow-hidden">
+    <div className="min-h-screen px-6 py-28 bg-background text-foreground relative overflow-hidden">
+      <div className="absolute inset-0 bg-ambient-glow pointer-events-none" aria-hidden="true" />
       <SEO
         title="Software Delivery & Backend API Crafting Pricing"
         description="Transparent pricing packages for backend API crafting, Spring Boot microservices, React full-stack applications, and secure systems by ABAYO Moise."
