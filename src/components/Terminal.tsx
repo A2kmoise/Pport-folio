@@ -155,11 +155,12 @@ const Terminal: React.FC<TerminalProps> = ({ isOpen, onClose }) => {
         ...prev,
         <div className="flex gap-2 font-mono items-center">{prompt} <span>projects</span></div>,
         "1. PublicPulse - Government transparency platform",
-        "2. E-commerce API - Scalable backend for online stores",
-        "3. SnapLink - Modern URL shortener",
-        "4. C-connect - Campus announcement platform",
-        "5. Lumina - Agrotech logistics platform",
-        "6. SupaMenu - Food ordering iOS app"
+        "2. Menya - Free Blog publishing system for writers and readers",
+        "3. E-commerce API - Scalable backend for online stores",
+        "4. SnapLink - Modern URL shortener",
+        "5. C-connect - Campus announcement platform",
+        "6. Lumina - Agrotech logistics platform",
+        "7. SupaMenu - Food ordering iOS app"
       ]);
     },
     contact: () => {
@@ -197,7 +198,7 @@ const Terminal: React.FC<TerminalProps> = ({ isOpen, onClose }) => {
         html.classList.remove('light', 'dark', 'blue');
         html.classList.add(targetMode);
         localStorage.setItem('theme', targetMode);
-        
+
         window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: targetMode } }));
         setHistory(prev => [
           ...prev,
