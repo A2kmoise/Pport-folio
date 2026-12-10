@@ -1,11 +1,11 @@
 import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
+import FeaturedProjects from "@/components/FeaturedProjects";
 import Skills from "@/components/Skills";
 import Certifications from "@/components/Certifications";
+import Stats from "@/components/Stats";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import SEO from "@/components/SEO";
-import { useState } from "react";
 
 const homeJsonLd = [
   {
@@ -124,8 +124,6 @@ const homeJsonLd = [
 ];
 
 const Index = () => {
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-
   return (
     <div className="min-h-screen bg-background relative">
       <SEO
@@ -137,25 +135,21 @@ const Index = () => {
         <Hero />
       </section>
 
-      <section id="skills">
-        <Skills />
-      </section>
-      <section id="certifications">
-        <Certifications />
-      </section>
+      <FeaturedProjects />
+
+      <Skills />
+
+      <Certifications />
+
       <Stats />
+
       <section id="testimonials">
         <Testimonials />
       </section>
-      <section id="contact">
-        <Contact
-          isModalOpen={isContactModalOpen}
-          setIsModalOpen={setIsContactModalOpen}
-        />
-      </section>
+
+      <Contact />
     </div>
   );
 };
 
 export default Index;
-
