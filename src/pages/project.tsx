@@ -1,47 +1,42 @@
-import React, { useState } from "react";
-import publicPulse from "@/assets/publicPulse.png";
-import ecommerceAPI from "@/assets/ecommerce-tech.png";
-import snapLink from "@/assets/snaplink.png";
-import Lumina from "@/assets/lumina.png";
-import supaMenu from "@/assets/supamenu.png";
-import Cconnect from "@/assets/Cconnect.png";
-import Bora from "@/assets/bora.png";
-import menya from "@/assets/menya.png";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Github, ExternalLink, ChevronRight, Pointer } from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
 import SEO from "@/components/SEO";
+import { PROJECTS } from "@/data/projects";
 
 const projectsJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Featured Software & Engineering Projects by ABAYO Moise",
-  "description": "Selected showcase of full-stack web applications, APIs, and AI integrations built by ABAYO Moise.",
-  "itemListElement": [
+  name: "Featured Software & Engineering Projects by ABAYO Moise",
+  description:
+    "Selected showcase of full-stack web applications, APIs, and AI integrations built by ABAYO Moise.",
+  itemListElement: [
     {
       "@type": "SoftwareApplication",
-      "position": 1,
-      "name": "PublicPulse",
-      "applicationCategory": "Government Transparency Platform",
-      "operatingSystem": "Web",
-      "description": "A government transparency platform that helps citizens share their problems with the government."
+      position: 1,
+      name: "PublicPulse",
+      applicationCategory: "Government Transparency Platform",
+      operatingSystem: "Web",
+      description:
+        "A government transparency platform that helps citizens share their problems with the government.",
     },
     {
       "@type": "SoftwareApplication",
-      "position": 2,
-      "name": "E-commerce API",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web",
-      "description": "A RESTful API for an e-commerce platform for buyer and vendor management."
+      position: 2,
+      name: "E-commerce API",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+      description: "A RESTful API for an e-commerce platform for buyer and vendor management.",
     },
     {
       "@type": "SoftwareApplication",
-      "position": 3,
-      "name": "BORA AI",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "description": "AI-powered candidate screening and recruitment workflow automation."
-    }
-  ]
+      position: 3,
+      name: "BORA AI",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      description: "AI-powered candidate screening and recruitment workflow automation.",
+    },
+  ],
 };
 
 const ProjectPage = () => {
@@ -50,89 +45,15 @@ const ProjectPage = () => {
 
   const filters = ["All", "Frontend", "Backend", "Fullstack"];
 
-
-  const projects = [
-    {
-      title: "PublicPulse",
-      category: "Fullstack",
-      image: publicPulse,
-      description: "A government transparency platform that helps citizens share their problems with the government to be solved.",
-      technologies: ["React", "Node.js", "MongoDB", "Express"],
-      github: "https://github.com/A2kmoise/PublicPusle-fullStuck",
-      demo: "https://publicpulsegov.vercel.app/"
-    },
-    {
-      title: "E-commerce API",
-      category: "Backend",
-      image: ecommerceAPI,
-      description: "A RESTful API for an e-commerce platform, for both buyer and vendor  with over 17 endpoints.",
-      technologies: ["Nest.js", "Node.js", "PostgreSQL", "JWT"],
-      github: "https://github.com/A2kmoise/E-commerce",
-      demo: "https://rento-api-p2bt.onrender.com"
-    },
-    {
-      title: "SnapLink",
-      category: "Fullstack",
-      image: snapLink,
-      description: "A modern URL shortener aimed at helping users shorten their links and share them easily.",
-      technologies: ["React", "Node.js", "MongoDB", "Express"],
-      github: "https://github.com/A2kmoise/url-shortener",
-      demo: "#"
-    },
-    {
-      title: "C-connect",
-      category: "Fullstack",
-      image:Cconnect,
-      description: "A web based platform for best campus announcements for a professional communication",
-      technologies: ["JSP", "Java", "Mysql", "Servlet"],
-      github: "https://github.com/A2kmoise/C-connect",
-      demo: "#"
-    },
-
-    {
-      title: "Lumina",
-      category: "Backend",
-      image: Lumina,
-      description: "A mobile app linking farmers and drivers in Rwanda to facilitate transportation and logistics (Backend).",
-      technologies: ["ReactNative", "Nest.js", "PostgreSQL"],
-      github: "https://github.com/A2kmoise/Lumina-API",
-      demo: "https://rento-api-p2bt.onrender.com"
-    },
-    {
-      title: "SupaMenu",
-      category: "Frontend",
-      image: supaMenu,
-      description: "An ios mobile app for ordering food to the nearest restaurant.",
-      technologies: ["Swift", "Vapor", "PostgreSQL", "SwiftUI"],
-      github: "https://github.com/A2kmoise/swift-finApp",
-      demo: "#"
-    },
-    {
-title:"BORA",
-category: "Backend",
-image:Bora,
-description:"Bora is an AI powered app that helps companies post jobs and automatically upload the applicants CVs for the AI to rank and filter the best candidates. (Backend and AI integration)",
-technologies:["Nest.js","Gemini AI","PostgreSQL","JWT","Redis","typescript"],
-github:"#",
-demo:"https://bora-ai-web.vercel.app/"
-    },
-    {
-      title: "Menya",
-      category: "Fullstack",
-      image: menya,
-      description: "A blog management app designed for author and blog readers as a platform for sharing news and updates",
-      technologies: ["React","typescript", "TailwindCSS", "Spring Boot", "PostgreSQL", "JWT"],
-      github: "https://github.com/A2kmoise/ibihe",
-      demo: "https://menyablog.vercel.app/"
-    }
-  ];
-
-  const filteredProjects = projects.filter(
-    (project) => activeFilter === "All" || project.category.toLowerCase() === activeFilter.toLowerCase()
+  const filteredProjects = PROJECTS.filter(
+    (project) =>
+      activeFilter === "All" ||
+      project.category.toLowerCase() === activeFilter.toLowerCase()
   );
 
   return (
-    <div className="min-h-screen px-6 py-24 bg-background text-foreground relative overflow-hidden">
+    <div className="min-h-screen px-6 py-28 bg-background text-foreground relative overflow-hidden">
+      <div className="absolute inset-0 bg-ambient-glow pointer-events-none" aria-hidden="true" />
       <SEO
         title="Projects & Work Showcase"
         description="Explore full-stack software development projects, REST APIs, microservices, and AI integrations engineered by ABAYO Moise."
@@ -143,33 +64,33 @@ demo:"https://bora-ai-web.vercel.app/"
       <div className="max-w-7xl mx-auto relative z-10">
         <button
           onClick={() => navigate(-1)}
-          className="mb-16 text-[10px] tracking-[0.3em] uppercase text-primary hover:text-primary/70 font-medium transition-all duration-300 flex items-center gap-4 group"
+          className="mb-12 text-xs tracking-[0.25em] uppercase text-primary hover:text-primary/75 font-medium transition-colors flex items-center gap-3 group"
         >
-          <span className="group-hover:-translate-x-2 transition-transform duration-500">←</span>
-          BACK TO PORTFOLIO
+          <span className="group-hover:-translate-x-1.5 transition-transform duration-300">←</span>
+          Back to Portfolio
         </button>
 
-        <div className="text-center mb-24 animate-fade-in">
+        <div className="text-center mb-16 animate-fade-in">
           <p className="text-primary font-medium tracking-[0.3em] uppercase text-xs mb-4">
             Curated Works
           </p>
-          <h1 className="text-4xl sm:text-7xl font-serif text-primary mb-8 tracking-tight">
-            Selected <span className="italic opacity-80">Projects</span>
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif text-primary mb-6 tracking-tight">
+            Selected <span className="italic text-foreground">Projects</span>
           </h1>
-          <div className="w-24 h-px bg-primary/30 mx-auto mb-8" />
-          <p className="text-foreground/60 max-w-2xl mx-auto leading-relaxed font-light text-lg sm:text-xl italic mb-12">
-            "Design and engineering converge to create seamless digital architecture."
+          <div className="w-24 h-px bg-primary/30 mx-auto mb-6" />
+          <p className="text-foreground/70 max-w-2xl mx-auto leading-relaxed font-light text-base sm:text-lg mb-10">
+            Design and engineering converging into resilient web platforms, scalable APIs, and applied AI systems.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
+          <div className="flex flex-wrap justify-center gap-3">
             {filters.map((filter) => (
               <button
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
-                className={`px-6 py-2 text-xs tracking-widest uppercase transition-all duration-300 border ${
+                className={`px-6 py-2.5 text-xs tracking-[0.2em] uppercase transition-all duration-300 border ${
                   activeFilter === filter
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-primary/20 text-foreground/60 hover:border-primary/60 hover:text-foreground"
+                    ? "border-primary bg-primary text-primary-foreground font-medium"
+                    : "border-primary/20 text-foreground/70 hover:border-primary/50 hover:text-primary"
                 }`}
               >
                 {filter}
@@ -178,85 +99,89 @@ demo:"https://bora-ai-web.vercel.app/"
           </div>
         </div>
 
-        {/* Mobile Swipe Indicator */}
-        <div className="md:hidden flex items-center justify-end gap-2 mb-6 text-primary/60 pr-2">
-          <span className="text-xs tracking-widest uppercase font-medium mr-2">Swipe</span>
-          <div className="flex items-center -space-x-1 opacity-70">
-            <ChevronRight className="w-4 h-4 animate-pulse" style={{ animationDelay: '0ms' }} />
-            <ChevronRight className="w-4 h-4 animate-pulse" style={{ animationDelay: '150ms' }} />
-            <ChevronRight className="w-4 h-4 animate-pulse" style={{ animationDelay: '300ms' }} />
-          </div>
-          <Pointer className="w-5 h-5 animate-swipe text-primary" />
+        {/* Mobile subtle scroll cue */}
+        <div className="md:hidden flex items-center justify-between mb-4 text-[11px] uppercase tracking-[0.2em] text-foreground/55">
+          <span>Swipe projects</span>
+          <span className="text-primary">01 — 0{filteredProjects.length} →</span>
         </div>
 
-        <div className="flex overflow-x-auto snap-x snap-mandatory pb-12 -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 md:gap-16 hide-scrollbar md:overflow-visible">
-          {filteredProjects.map((project, index) => (
-            <div
-              key={index}
-              className="group flex flex-col animate-fade-in min-w-[85vw] sm:min-w-[400px] md:min-w-0 snap-center"
-              style={{ animationDelay: `${index * 150}ms`, animation: `fadeIn 1s ease-out ${index * 150}ms forwards` }}
+        <div className="flex overflow-x-auto snap-x snap-mandatory pb-8 -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8 hide-scrollbar md:overflow-visible">
+          {filteredProjects.map((project) => (
+            <article
+              key={project.title}
+              className="group flex flex-col min-w-[84vw] sm:min-w-[400px] md:min-w-0 snap-center bg-card/65 border border-primary/15 hover:border-primary/45 transition-all duration-500 shadow-card"
             >
               {/* Project Image Box */}
-              <div className="relative overflow-hidden mb-8 border border-primary/10 group-hover:border-primary/40 transition-all duration-1000">
-                <div className="aspect-[16/10]">
+              <div className="relative overflow-hidden border-b border-primary/10 bg-secondary/30">
+                <div className="aspect-[16/10] overflow-hidden">
                   <img
                     src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-all duration-1000 ease-in-out"
+                    alt={`${project.title} preview`}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80" />
-
-
+                <span className="absolute top-3 left-3 px-2.5 py-1 bg-background/85 backdrop-blur-sm border border-primary/25 text-primary text-[10px] tracking-[0.2em] uppercase font-medium">
+                  {project.category}
+                </span>
               </div>
 
               {/* Project Details */}
-              <div className="space-y-6 px-2">
-                <div className="flex items-center justify-between border-b border-primary/10 pb-4">
-                  <h2 className="text-3xl font-serif italic text-primary group-hover:text-primary transition-colors duration-500">
-                    {project.title}
-                  </h2>
-                </div>
-
-                <p className="text-foreground/60 leading-relaxed font-sans text-lg italic pr-8">
-                  {project.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {project.technologies.map((tech, techIndex) => (
-                    <span
-                      key={techIndex}
-                      className="text-[10px] tracking-[0.2em] uppercase font-medium text-foreground/40 border border-primary/10 px-4 py-1.5 transition-all duration-500 group-hover:border-primary/30"
-                    >
-                      {tech}
+              <div className="flex flex-col flex-1 justify-between p-6 sm:p-7 space-y-6">
+                <div className="space-y-3">
+                  <div className="flex items-baseline justify-between gap-3 border-b border-primary/10 pb-3">
+                    <h2 className="text-2xl font-serif text-foreground group-hover:text-primary transition-colors">
+                      {project.title}
+                    </h2>
+                    <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground shrink-0">
+                      {project.role}
                     </span>
-                  ))}
+                  </div>
+
+                  <p className="text-foreground/70 leading-relaxed font-sans text-sm">
+                    {project.description}
+                  </p>
                 </div>
 
-                <div className="flex gap-8 pt-4">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary/70 hover:text-primary transition-all duration-300 flex items-center gap-3 text-xs tracking-widest font-medium uppercase"
-                  >
-                    <Github className="w-4 h-4" />
-                    REPOSITORY
-                  </a>
-                  {project.demo !== "#" && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary/70 hover:text-primary transition-all duration-300 flex items-center gap-3 text-xs tracking-widest font-medium uppercase"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      LIVE PREVIEW
-                    </a>
-                  )}
+                <div className="space-y-5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-[11px] tracking-wider uppercase font-medium text-foreground/75 border border-primary/15 bg-background/50 px-2.5 py-1"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-6 pt-3 border-t border-primary/10">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-foreground/75 hover:text-primary transition-colors flex items-center gap-2 text-xs tracking-[0.18em] font-medium uppercase"
+                      >
+                        <Github className="w-4 h-4" />
+                        Repository
+                      </a>
+                    )}
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary hover:text-primary-glow transition-colors flex items-center gap-2 text-xs tracking-[0.18em] font-medium uppercase"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        Live Preview
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
