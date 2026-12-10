@@ -1,44 +1,35 @@
-import React from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Shield, Award, Lock, Eye } from "lucide-react";
-import intro_Cyber from "../assets/intro-Cyber.png";
+import { Award, ExternalLink } from "lucide-react";
 import SEO from "@/components/SEO";
+import { CERTIFICATIONS, type CertificationItem } from "@/data/certifications";
+import { Badge } from "@/components/ui/badge";
+import CredentialDialog from "@/components/CredentialDialog";
 
 const certsJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Cybersecurity & Engineering Certifications of ABAYO Moise",
-  "itemListElement": [
-    {
-      "@type": "EducationalOccupationalCredential",
-      "position": 1,
-      "name": "Introduction to Cybersecurity",
-      "credentialCategory": "Certification",
-      "recognizedBy": {
-        "@type": "Organization",
-        "name": "Cisco"
-      },
-      "description": "Advanced understanding on Cybersecurity and improved skills on Ethical hacking"
-    }
-  ]
+  name: "Cybersecurity & Engineering Certifications of ABAYO Moise",
+  itemListElement: CERTIFICATIONS.map((cert, idx) => ({
+    "@type": "EducationalOccupationalCredential",
+    position: idx + 1,
+    name: cert.title,
+    credentialCategory: "Certification",
+    recognizedBy: {
+      "@type": "Organization",
+      name: cert.issuer,
+    },
+    description: cert.description,
+  })),
 };
 
 const CertificatePage = () => {
   const navigate = useNavigate();
-
-  const certificates = [
-    {
-      title: "Introduction to Cybersecurity",
-      issuer: "Cisco",
-      date: "2025",
-      icon: <Shield className="w-6 h-6 text-tech-security" />,
-      description: "Advanced understanding on Cybersecurity and improved skills on Ethical hacking",
-      image: intro_Cyber
-    },
-  ];
+  const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(null);
 
   return (
-    <div className="min-h-screen px-6 py-24 bg-background text-foreground relative overflow-hidden">
+    <div className="min-h-screen px-6 py-28 bg-background text-foreground relative overflow-hidden">
+      <div className="absolute inset-0 bg-ambient-glow pointer-events-none" aria-hidden="true" />
       <SEO
         title="Cybersecurity Certifications & Credentials"
         description="Verified cybersecurity credentials and technical certifications earned by ABAYO Moise, including Cisco Introduction to Cybersecurity."
@@ -49,82 +40,110 @@ const CertificatePage = () => {
       <div className="max-w-7xl mx-auto relative z-10">
         <button
           onClick={() => navigate(-1)}
-          className="mb-16 text-[10px] tracking-[0.3em] uppercase text-primary hover:text-primary/70 font-medium transition-all duration-300 flex items-center gap-4 group"
+          className="mb-12 text-xs tracking-[0.25em] uppercase text-primary hover:text-primary/75 font-medium transition-colors flex items-center gap-3 group"
         >
-          <span className="group-hover:-translate-x-2 transition-transform duration-500">←</span>
-          BACK TO PORTFOLIO
+          <span className="group-hover:-translate-x-1.5 transition-transform duration-300">←</span>
+          Back to Portfolio
         </button>
 
-        <div className="text-center mb-24 animate-fade-in">
+        <div className="text-center mb-16 animate-fade-in">
           <p className="text-primary font-medium tracking-[0.3em] uppercase text-xs mb-4">
             Credentials
           </p>
-          <h1 className="text-4xl sm:text-7xl font-serif text-primary mb-8 tracking-tight">
-            CyberSecurity <span className="italic opacity-80">Certifications</span>
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif text-primary mb-6 tracking-tight">
+            Cybersecurity <span className="italic text-foreground">Certifications</span>
           </h1>
-          <div className="w-24 h-px bg-primary/30 mx-auto mb-8" />
-          <p className="text-foreground/60 max-w-2xl mx-auto leading-relaxed font-light text-lg sm:text-xl italic">
-            "A commitment to excellence and continuous technical advancement."
+          <div className="w-24 h-px bg-primary/30 mx-auto mb-6" />
+          <p className="text-foreground/70 max-w-2xl mx-auto leading-relaxed font-light text-base sm:text-lg">
+            Verified credentials reflecting a continuous commitment to offensive security and resilient cloud engineering.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 sm:gap-16">
-          {certificates.map((cert, index) => (
-            <div
-              key={index}
-              className="group flex flex-col animate-fade-in"
-              style={{ animationDelay: `${index * 150}ms` }}
-            >
-              {/* Certificate Image Box */}
-              <div className="relative overflow-hidden mb-8 border border-primary/10 group-hover:border-primary/40 transition-all duration-1000">
-                <div className="aspect-[4/3]">
-                  <img
-                    src={cert.image}
-                    alt={cert.title}
-                    className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-all duration-1000 ease-in-out"
-                  />
-                </div>
-                <div className="absolute inset-0 bg-background/5 opacity-80 group-hover:opacity-0 transition-opacity duration-1000" />
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {CERTIFICATIONS.map((cert) => {
+            const Icon = cert.icon;
+            return (
+              <article
+                key={cert.id}
+                className="group flex flex-col justify-between bg-card/65 border border-primary/15 hover:border-primary/45 transition-all duration-500 shadow-card"
+              >
+                <div>
+                  {/* Certificate Visual Header */}
+                  {cert.image ? (
+                    <div
+                      onClick={() => setSelectedCert(cert)}
+                      className="relative overflow-hidden border-b border-primary/10 cursor-pointer bg-secondary/30"
+                    >
+                      <div className="aspect-[16/10] overflow-hidden">
+                        <img
+                          src={cert.image}
+                          alt={cert.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="p-6 border-b border-primary/10 bg-background/50 flex items-center justify-between">
+                      <div className="w-12 h-12 flex items-center justify-center border border-primary/25 bg-card">
+                        <Icon className="w-5 h-5 text-primary" />
+                      </div>
+                      <span className="text-[11px] tracking-[0.2em] uppercase font-medium text-foreground/60">
+                        {cert.date}
+                      </span>
+                    </div>
+                  )}
 
-              {/* Certificate Details */}
-              <div className="space-y-6 px-2">
-                <div className="flex items-start justify-between border-b border-primary/10 pb-4">
-                  <div className="space-y-2">
-                    <h2 className="text-3xl font-serif italic text-primary group-hover:text-primary transition-colors duration-500 leading-tight">
-                      {cert.title}
-                    </h2>
-                    <p className="text-[10px] tracking-[0.2em] uppercase font-medium text-foreground/40">
-                      {cert.issuer} • {cert.date}
+                  {/* Certificate Details */}
+                  <div className="p-6 sm:p-7 space-y-4">
+                    <div className="space-y-1.5">
+                      <h2 className="text-2xl font-serif text-foreground group-hover:text-primary transition-colors leading-snug">
+                        {cert.title}
+                      </h2>
+                      <p className="text-xs tracking-[0.18em] uppercase font-medium text-primary/85">
+                        {cert.issuer} · {cert.date}
+                      </p>
+                    </div>
+
+                    <p className="text-foreground/70 leading-relaxed font-sans text-sm">
+                      {cert.description}
                     </p>
-                  </div>
-                  <div className="text-primary/40 group-hover:text-primary transition-colors duration-500">
-                    {/* Applying primary color to the icon */}
-                    {Object.assign({}, cert.icon, {
-                      props: { ...cert.icon.props, className: "w-8 h-8" }
-                    })}
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {cert.skills.map((skill) => (
+                        <Badge
+                          key={skill}
+                          variant="outline"
+                          className="rounded-none bg-background/40 text-foreground/80 border-primary/15 px-2.5 py-0.5 text-[11px] tracking-wider uppercase font-medium"
+                        >
+                          {skill}
+                        </Badge>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                <p className="text-foreground/60 leading-relaxed font-sans text-lg italic pr-8">
-                  {cert.description}
-                </p>
-
-                <div className="pt-4 flex items-center justify-between">
-                  <span className="text-[10px] tracking-[0.3em] uppercase font-bold text-success/70 flex items-center gap-3">
+                <div className="px-6 sm:px-7 py-4 border-t border-primary/10 flex items-center justify-between">
+                  <span className="text-[11px] tracking-[0.2em] uppercase font-semibold text-success flex items-center gap-2">
                     <Award className="w-4 h-4" />
-                    VERIFIED CREDENTIAL
+                    Verified
                   </span>
 
-                  <button className="text-[10px] tracking-[0.3em] uppercase font-bold text-primary/60 hover:text-primary transition-colors duration-300">
-                    VIEW ORIGINAL
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCert(cert)}
+                    className="text-[11px] tracking-[0.2em] uppercase font-semibold text-primary hover:text-primary-glow transition-colors flex items-center gap-1.5"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    Inspect
                   </button>
                 </div>
-              </div>
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
+
+      <CredentialDialog cert={selectedCert} onClose={() => setSelectedCert(null)} />
     </div>
   );
 };
