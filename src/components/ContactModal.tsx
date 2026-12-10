@@ -1,5 +1,5 @@
-import React, { useRef, useState } from "react";
-import { X } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Send, X } from "lucide-react";
 import { toast } from "sonner";
 import emailjs from "emailjs-com";
 
@@ -9,10 +9,18 @@ interface ContactModalProps {
 }
 
 const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
-  if (!isOpen) return null;
-
   const formRef = useRef<HTMLFormElement | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -45,102 +53,106 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
       .catch((err: unknown) => {
         setStatus("error");
         console.error("EmailJS sendForm failed:", err);
-        const message = err instanceof Error ? err.message : "Failed to send message. Please try again.";
+        const message =
+          err instanceof Error ? err.message : "Failed to send message. Please try again.";
         toast.error(message);
       });
   };
 
   return (
     <div
-      className={`fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50
-        transition-all duration-300 ease-in-out p-4
-        ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}
-      `}
+      className="fixed inset-0 bg-black/70 backdrop-blur-sm flex justify-center items-center z-50 p-4 animate-in fade-in duration-200"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="contact-modal-title"
     >
       <div
-        className={`bg-card border border-border/80 text-foreground p-6 sm:p-8 rounded-xl w-full max-w-md relative shadow-2xl
-          transform transition-all duration-300 ease-in-out
-          ${isOpen ? 'scale-100' : 'scale-95'}
-        `}
+        className="bg-card border border-primary/25 text-foreground p-7 sm:p-9 rounded-none w-full max-w-md relative shadow-card"
         onClick={(e) => e.stopPropagation()}
       >
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary rounded-lg p-2"
+          className="absolute top-5 right-5 text-foreground/60 hover:text-primary transition-colors p-2"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <h2 id="contact-modal-title" className="text-2xl sm:text-3xl font-bold mb-6 text-primary">
-          Send a Message
+        <p className="text-primary text-[11px] tracking-[0.25em] uppercase font-medium mb-2">
+          Direct Inquiry
+        </p>
+        <h2 id="contact-modal-title" className="text-2xl sm:text-3xl font-serif text-foreground mb-2">
+          Start a <span className="italic text-primary">Project</span>
         </h2>
+        <p className="text-foreground/65 text-sm font-light mb-7">
+          Share your scope or technical goals and I will respond within 24 hours.
+        </p>
 
-        <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+        <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
           <input type="hidden" name="title" value="New contact request" />
-          <div>
-            <label htmlFor="name" className="block text-sm font-semibold text-foreground mb-2">Your Name</label>
+
+          <div className="space-y-2">
+            <label
+              htmlFor="modal-name"
+              className="block text-xs tracking-[0.2em] font-medium text-foreground/65 uppercase"
+            >
+              Your Name
+            </label>
             <input
-              id="name"
+              id="modal-name"
               name="name"
               type="text"
-              placeholder="Your Name"
+              placeholder="John Doe"
+              autoComplete="name"
               required
-              className="w-full px-4 py-3 bg-background border border-border/60 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/70 focus:border-primary transition-all duration-200 text-base placeholder:text-muted-foreground"
-              aria-describedby="name-error"
+              className="w-full h-11 px-0 bg-transparent border-b border-primary/25 rounded-none focus:outline-none focus:border-primary transition-colors text-sm text-foreground placeholder:text-foreground/35"
             />
           </div>
 
-          <div>
-            <label htmlFor="email" className="block text-sm font-semibold text-foreground mb-2">Your Email</label>
+          <div className="space-y-2">
+            <label
+              htmlFor="modal-email"
+              className="block text-xs tracking-[0.2em] font-medium text-foreground/65 uppercase"
+            >
+              Your Email
+            </label>
             <input
-              id="email"
+              id="modal-email"
               name="email"
               type="email"
-              placeholder="Your Email"
+              placeholder="john@example.com"
+              autoComplete="email"
               required
-              className="w-full px-4 py-3 bg-background border border-border/60 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/70 focus:border-primary transition-all duration-200 text-base placeholder:text-muted-foreground"
-              aria-describedby="email-error"
+              className="w-full h-11 px-0 bg-transparent border-b border-primary/25 rounded-none focus:outline-none focus:border-primary transition-colors text-sm text-foreground placeholder:text-foreground/35"
             />
           </div>
 
-          <div>
-            <label htmlFor="message" className="block text-sm font-semibold text-foreground mb-2">Your Message</label>
+          <div className="space-y-2">
+            <label
+              htmlFor="modal-message"
+              className="block text-xs tracking-[0.2em] font-medium text-foreground/65 uppercase"
+            >
+              Project Brief
+            </label>
             <textarea
-              id="message"
+              id="modal-message"
               name="message"
-              rows={5}
-              placeholder="Tell me about your project..."
+              rows={4}
+              placeholder="Tell me about your product, stack, or security audit..."
               required
-              className="w-full px-4 py-3 bg-background border border-border/60 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/70 focus:border-primary transition-all duration-200 text-base resize-none placeholder:text-muted-foreground"
-              aria-describedby="message-error"
+              className="w-full py-2.5 bg-transparent border-b border-primary/25 rounded-none focus:outline-none focus:border-primary transition-colors text-sm text-foreground resize-none placeholder:text-foreground/35"
             />
           </div>
 
           <button
             type="submit"
             disabled={status === "sending"}
-            className="w-full py-3 px-4 bg-primary text-white rounded-lg hover:shadow-glow transition-all duration-300 font-semibold text-base flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-card"
+            className="w-full h-12 bg-primary text-primary-foreground rounded-none hover:bg-primary/90 disabled:opacity-60 transition-all duration-300 tracking-[0.2em] font-medium text-xs uppercase flex items-center justify-center gap-2.5"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              width="20"
-              height="20"
-              className="fill-white"
-              aria-hidden="true"
-            >
-              <path fill="none" d="M0 0h24v24H0z"></path>
-              <path
-                fill="currentColor"
-                d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"
-              ></path>
-            </svg>
-            <span>Send Message</span>
+            <Send className="w-3.5 h-3.5" />
+            <span>{status === "sending" ? "Sending..." : "Send Message"}</span>
           </button>
         </form>
       </div>
