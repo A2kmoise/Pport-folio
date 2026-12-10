@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
 	darkMode: ["class"],
@@ -99,8 +100,8 @@ export default {
 			boxShadow: {
 				'glow': 'var(--shadow-glow)',
 				'card': 'var(--shadow-card)',
-				'glow-lg': '0 0 60px hsl(195 100% 50% / 0.4)',
-				'glow-xl': '0 0 80px hsl(195 100% 50% / 0.5)'
+				'glow-lg': '0 0 60px hsl(var(--primary) / 0.25)',
+				'glow-xl': '0 0 80px hsl(var(--primary) / 0.35)'
 			},
 			keyframes: {
 				'accordion-down': {
@@ -124,8 +125,8 @@ export default {
 					'50%': { transform: 'translateY(-10px)' }
 				},
 				'glow-pulse': {
-					'0%, 100%': { boxShadow: '0 0 20px hsl(195 100% 50% / 0.3)' },
-					'50%': { boxShadow: '0 0 40px hsl(195 100% 50% / 0.6)' }
+					'0%, 100%': { boxShadow: '0 0 20px hsl(var(--primary) / 0.2)' },
+					'50%': { boxShadow: '0 0 40px hsl(var(--primary) / 0.4)' }
 				},
 				'fade-in': {
 					'0%': { opacity: '0', transform: 'translateY(10px)' },
@@ -139,6 +140,11 @@ export default {
 					'0%': { transform: 'translateX(0)' },
 					'100%': { transform: 'translateX(-50%)' }
 				},
+				'swipe': {
+					'0%': { transform: 'translateX(0)' },
+					'50%': { transform: 'translateX(-20px)' },
+					'100%': { transform: 'translateX(0)' },
+				},
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
@@ -150,6 +156,8 @@ export default {
 				'marquee': 'marquee 30s linear infinite',
 				'marquee-slow': 'marquee 50s linear infinite',
 				'marquee-fast': 'marquee 15s linear infinite',
+				'swipe': 'swipe 1.5s ease-in-out infinite',
+				'pulse': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
 			},
 			screens: {
 				'xs': '475px',
@@ -163,5 +171,5 @@ export default {
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [tailwindcssAnimate],
 } satisfies Config;
