@@ -5,12 +5,12 @@ const MatrixRain = () => {
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
-    const handleMatrixEvent = (e: any) => {
+    const handleMatrixEvent = (e: CustomEvent<{ active: boolean }>) => {
       setIsActive(e.detail.active);
     };
 
-    window.addEventListener("matrix-rain", handleMatrixEvent);
-    return () => window.removeEventListener("matrix-rain", handleMatrixEvent);
+    window.addEventListener("matrix-rain", handleMatrixEvent as EventListener);
+    return () => window.removeEventListener("matrix-rain", handleMatrixEvent as EventListener);
   }, []);
 
   useEffect(() => {
@@ -36,10 +36,11 @@ const MatrixRain = () => {
       // Detect if the html element has the 'light' class
       const isLight = document.documentElement.classList.contains('light');
 
-      ctx.fillStyle = isLight ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.05)";
+      ctx.fillStyle = isLight ? "rgba(249, 247, 242, 0.12)" : "rgba(10, 10, 12, 0.08)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = isLight ? "#050" : "#0F0"; // Darker green for light mode for better contrast
+      // Harmonize digital rain with the editorial gold/bronze palette
+      ctx.fillStyle = isLight ? "hsl(36, 58%, 36%)" : "hsl(43, 48%, 62%)";
       ctx.font = fontSize + "px monospace";
 
       for (let i = 0; i < drops.length; i++) {
