@@ -16,7 +16,6 @@ import Terminal from "@/components/Terminal";
 import { Terminal as TerminalIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MatrixRain from "./components/MatrixRain";
-import Loader from "./components/Loader";
 import ContactModal from "./components/ContactModal";
 import "./App.css";
 
@@ -30,7 +29,6 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        {isLoading && <Loader onFinished={() => setIsLoading(false)} />}
         <Toaster />
         <Sonner />
         <MatrixRain />
